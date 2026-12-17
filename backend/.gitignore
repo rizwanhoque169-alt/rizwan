@@ -1,0 +1,10 @@
+# secrets - never commit
+.env
+.env.*
+!.env.example
+
+# dependencies / logs
+node_modules/
+npm-debug.log*
+*.log
+.DS_Store

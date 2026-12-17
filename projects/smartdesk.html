@@ -1,0 +1,52 @@
+<!doctype html><html lang="en"><head><script>try{var _s=0;try{_s=!!(window.parent&&window.parent!==window&&window.parent.__RIZWAN_PHONK_SHELL__)}catch(e){if(window.name==="rizwan-phonk-viewport")_s=1}if(!_s&&location.protocol!=="file:"){document.documentElement.style.display="none";location.replace("../assets/phonk-mode/shell.html?to="+encodeURIComponent(location.href))}}catch(e){}</script><title>SmartDesk — Task dashboard demo</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500&display=swap"><link rel="stylesheet" href="demo.css">
+<style>
+.app{display:grid;grid-template-columns:200px 1fr;min-height:calc(100svh - 60px)}
+.side{padding:18px 12px;border-right:1px solid var(--ring);display:flex;flex-direction:column;gap:6px}.side b{font-family:Oswald,sans-serif;font-size:22px;padding:4px 12px 14px}
+.side button{text-align:left;padding:11px 14px;border-radius:12px;border:0;background:none;cursor:pointer;color:var(--mute);min-height:44px;transition:.25s}.side button:hover{color:#fff}.side button[aria-current=page]{background:var(--or);color:#fff}
+main{padding:clamp(16px,3vw,32px);min-width:0}h1{font-size:clamp(28px,4vw,40px);margin-bottom:4px}.sub{color:var(--mute);margin-bottom:20px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}.st div{padding:18px}.st small{color:var(--mute)}.st strong{display:block;font:500 40px Oswald,sans-serif;transition:transform .3s}.st .pop{transform:scale(1.18);color:var(--or2)}
+.prog{height:10px;border-radius:9px;background:#1a110c;overflow:hidden;margin:6px 0 22px}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--or),var(--or2));transition:width .6s}
+.panel{padding:18px}.panel h2{font-size:22px;margin-bottom:12px}
+form.add{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}form.add input,form.add select{padding:11px 14px;border-radius:12px;background:#0c0705;border:1px solid var(--ring);min-height:44px}form.add input{flex:1;min-width:160px}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.tabs button{padding:8px 16px;border-radius:99px;border:1px solid var(--ring);background:none;cursor:pointer;min-height:40px}.tabs button[aria-pressed=true]{background:#fff;color:#000}
+ul{list-style:none;display:grid;gap:8px}li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:#0f0906;border:1px solid var(--ring);animation:in .4s}@keyframes in{from{opacity:0;transform:translateY(8px)}}
+li input{width:22px;height:22px;accent-color:var(--or);flex:none}li .t{flex:1;min-width:0;overflow-wrap:anywhere}li.done .t{text-decoration:line-through;color:var(--mute)}
+.tag{font-size:11px;padding:3px 10px;border-radius:99px;border:1px solid rgba(242,106,27,.5);color:var(--or2);flex:none}.tag.s-done{border-color:#3fbf7f;color:#6fe0a5}.tag.s-todo{border-color:var(--ring);color:var(--mute)}
+li button{border:0;background:none;color:var(--mute);cursor:pointer;min-width:44px;min-height:44px;border-radius:10px}li button:hover{color:#ff7a7a}
+.empty{color:var(--mute);padding:10px}.hide{display:none}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--ring);padding:10px}.side b{display:none}.st{gap:8px}.st strong{font-size:30px}.st div{padding:12px}}
+</style></head><body>
+<div class="bar"><a class="back" href="../portfolio.html#projects" aria-label="Back to portfolio">← Portfolio</a><span class="badge"><b>Frontend demo</b> · data saved in this browser only</span></div>
+<div class="app"><nav class="side" aria-label="SmartDesk"><b>SmartDesk</b><button data-v="dash" aria-current="page">Dashboard</button><button data-v="tasks">Tasks</button><button data-v="set">Settings</button></nav>
+<main>
+<section id="v-dash"><h1>Dashboard</h1><p class="sub">Demo data — everything here updates live as you change tasks.</p>
+<div class="st"><div class="box"><small>Total tasks</small><strong id="n-t">0</strong></div><div class="box"><small>In progress</small><strong id="n-p">0</strong></div><div class="box"><small>Completed</small><strong id="n-d">0</strong></div></div>
+<small id="pg-l" class="sub">0% complete</small><div class="prog" role="progressbar" aria-label="Completion" aria-valuemin="0" aria-valuemax="100" id="pg"><i id="pg-i"></i></div>
+<div class="panel box"><h2>Recent tasks</h2><ul id="recent"></ul><p style="margin-top:14px"><button class="btn" data-v="tasks">Manage tasks</button></p></div></section>
+<section id="v-tasks" class="hide"><h1>Tasks</h1><p class="sub">Add, complete, change status and delete tasks.</p>
+<form class="add" id="af"><input id="ti" placeholder="New task title" aria-label="New task title" maxlength="80" required><select id="ts" aria-label="Status"><option value="todo">To do</option><option value="prog">In progress</option></select><button class="btn" type="submit">Add task</button></form>
+<div class="tabs" role="group" aria-label="Filter"><button data-f="all" aria-pressed="true">All</button><button data-f="open" aria-pressed="false">Open</button><button data-f="done" aria-pressed="false">Done</button></div>
+<ul id="list" aria-live="polite"></ul></section>
+<section id="v-set" class="hide"><h1>Settings</h1><p class="sub">Frontend demo — no account, no server.</p><div class="panel box"><button class="btn ghost" id="rs">Reset demo data</button><p id="rsm" class="sub" style="margin-top:12px" aria-live="polite"></p></div></section>
+</main></div>
+<script>
+(function(){var K='smartdesk_demo_tasks',D=[{id:1,t:'Design landing page',s:'prog'},{id:2,t:'Review portfolio copy',s:'todo'},{id:3,t:'Set up Git repository',s:'done'},{id:4,t:'Test mobile layout',s:'prog'}],T,f='all',q=function(i){return document.getElementById(i)};
+try{T=JSON.parse(localStorage.getItem(K))}catch(e){}if(!Array.isArray(T))T=JSON.parse(JSON.stringify(D));
+function sv(){try{localStorage.setItem(K,JSON.stringify(T))}catch(e){}}
+function stat(id,v){var e=q(id);if(e.textContent!=v){e.textContent=v;e.classList.add('pop');setTimeout(function(){e.classList.remove('pop')},300)}}
+var L={todo:'To do',prog:'In progress',done:'Done'};
+function row(t,full){var li=document.createElement('li');if(t.s==='done')li.className='done';
+var c=document.createElement('input');c.type='checkbox';c.checked=t.s==='done';c.setAttribute('aria-label','Mark "'+t.t+'" complete');c.onchange=function(){t.s=c.checked?'done':'todo';sv();draw()};
+var s=document.createElement('span');s.className='t';s.textContent=t.t;var g=document.createElement('span');g.className='tag s-'+t.s;g.textContent=L[t.s];li.appendChild(c);li.appendChild(s);li.appendChild(g);
+if(full){var b=document.createElement('button');b.textContent='✕';b.setAttribute('aria-label','Delete "'+t.t+'"');b.onclick=function(){T=T.filter(function(x){return x!==t});sv();draw()};li.appendChild(b)}return li}
+function draw(){var n=T.length,p=T.filter(function(x){return x.s==='prog'}).length,d=T.filter(function(x){return x.s==='done'}).length,pc=n?Math.round(d/n*100):0;
+stat('n-t',n);stat('n-p',p);stat('n-d',d);q('pg-i').style.width=pc+'%';q('pg').setAttribute('aria-valuenow',pc);q('pg-l').textContent=pc+'% complete';
+var r=q('recent');r.innerHTML='';T.slice(-3).reverse().forEach(function(t){r.appendChild(row(t,false))});if(!n)r.innerHTML='<p class="empty">No tasks yet.</p>';
+var l=q('list');l.innerHTML='';var v=T.filter(function(x){return f==='all'||(f==='done'?x.s==='done':x.s!=='done')});v.forEach(function(t){l.appendChild(row(t,true))});if(!v.length)l.innerHTML='<p class="empty">Nothing here yet.</p>'}
+q('af').onsubmit=function(e){e.preventDefault();var v=q('ti').value.trim();if(!v)return;T.push({id:Date.now(),t:v,s:q('ts').value});q('ti').value='';sv();draw()};
+[].forEach.call(document.querySelectorAll('[data-f]'),function(b){b.onclick=function(){f=b.getAttribute('data-f');[].forEach.call(document.querySelectorAll('[data-f]'),function(o){o.setAttribute('aria-pressed',o===b)});draw()}});
+function view(v){['dash','tasks','set'].forEach(function(k){q('v-'+k).classList.toggle('hide',k!==v)});[].forEach.call(document.querySelectorAll('.side button'),function(b){if(b.getAttribute('data-v')===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+[].forEach.call(document.querySelectorAll('[data-v]'),function(b){b.onclick=function(){view(b.getAttribute('data-v'))}});
+q('rs').onclick=function(){T=JSON.parse(JSON.stringify(D));sv();draw();q('rsm').textContent='Demo data restored.'};
+draw();})();
+</script><script src="../assets/phonk-mode/phonk-mode.js" defer></script></body></html>

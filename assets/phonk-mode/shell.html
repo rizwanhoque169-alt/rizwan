@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RIZWANUL HOQUE</title>
+<style>
+html,body{margin:0;padding:0;width:100%;height:100%;overflow:hidden;background:#000}
+#pm-viewport{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#000}
+</style>
+<script>window.__RIZWAN_PHONK_SHELL__=true;</script>
+<script src="phonk-mode.js"></script>
+</head>
+<body>
+<iframe id="pm-viewport" name="rizwan-phonk-viewport" title="Portfolio Viewport"></iframe>
+<script>
+(function(){
+  var frame=document.getElementById('pm-viewport');
+  var params=new URLSearchParams(location.search);
+  var raw=params.get('to')||'../../portfolio.html';
+  var defaultTarget=new URL('../../portfolio.html',location.href);
+  var target;
+  try{
+    target=new URL(raw,location.href);
+    if(target.origin!==location.origin)throw new Error('origin');
+    if(target.pathname===location.pathname)target=defaultTarget;
+  }catch(e){
+    target=defaultTarget;
+  }
+  var initialUrl=target.href;
+  try{history.replaceState(null,'',initialUrl);}catch(e){}
+  frame.src=initialUrl;
+
+  var titleObs=null;
+  function syncFromFrame(){
+    try{
+      var cw=frame.contentWindow;
+      var cd=frame.contentDocument;
+      if(!cw||!cd)return;
+      var href=cw.location.href;
+      if(!href||href==='about:blank')return;
+      var p=cw.location.pathname||'';
+      if(p==='/'||/\/index\.html$/i.test(p)){
+        location.href=href;
+        return;
+      }
+      if(cd.title&&document.title!==cd.title)document.title=cd.title;
+      if(href!==location.href){
+        try{history.replaceState(null,'',href);}catch(e){}
+      }
+      if(!cw.__PM_HOOKED__){
+        cw.__PM_HOOKED__=true;
+        cw.addEventListener('hashchange',syncFromFrame);
+        cw.addEventListener('pageshow',syncFromFrame);
+        if(titleObs){try{titleObs.disconnect();}catch(e){}titleObs=null;}
+        if(cd.head&&window.MutationObserver){
+          titleObs=new MutationObserver(function(){
+            try{if(cd.title&&document.title!==cd.title)document.title=cd.title;}catch(e){}
+          });
+          titleObs.observe(cd.head,{childList:true,subtree:true,characterData:true});
+        }
+      }
+    }catch(e){}
+  }
+
+  frame.addEventListener('load',syncFromFrame);
+  window.addEventListener('popstate',function(){
+    setTimeout(syncFromFrame,60);
+  });
+})();
+</script>
+</body>
+</html>

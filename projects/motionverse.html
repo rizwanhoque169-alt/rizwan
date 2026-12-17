@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><script>try{var _s=0;try{_s=!!(window.parent&&window.parent!==window&&window.parent.__RIZWAN_PHONK_SHELL__)}catch(e){if(window.name==="rizwan-phonk-viewport")_s=1}if(!_s&&location.protocol!=="file:"){document.documentElement.style.display="none";location.replace("../assets/phonk-mode/shell.html?to="+encodeURIComponent(location.href))}}catch(e){}</script><title>MotionVerse 3D — Interactive demo</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500&display=swap"><link rel="stylesheet" href="demo.css">
+<style>
+:root{--a:#f26a1b}
+.stage{position:relative;height:min(78svh,640px);overflow:hidden;background:radial-gradient(80% 70% at 50% 40%,#1a0d06,#050302)}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.ring{position:absolute;left:50%;top:50%;width:min(56vw,360px);aspect-ratio:1;margin:calc(min(56vw,360px)/-2) 0 0 calc(min(56vw,360px)/-2);border-radius:50%;border:6px solid transparent;background:conic-gradient(from 0deg,transparent,var(--a),transparent 60%) border-box;-webkit-mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) padding-box exclude,linear-gradient(#000 0 0);filter:drop-shadow(0 0 22px var(--a));animation:spin 8s linear infinite;transition:transform .15s}
+@keyframes spin{to{rotate:360deg}}
+.ttl{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;padding:20px}
+.ttl h1{font-size:clamp(46px,11vw,120px);text-transform:uppercase;text-shadow:0 0 40px rgba(0,0,0,.7)}.ttl h1 em{font-style:normal;color:var(--a)}.ttl p{color:var(--mute);letter-spacing:.2em;text-transform:uppercase;font-size:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:center;padding:20px}
+.sw{width:34px;height:34px;border-radius:50%;border:2px solid transparent;cursor:pointer}.sw[aria-pressed=true]{border-color:#fff}
+input[type=range]{accent-color:var(--a);width:160px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:20px 0 60px;perspective:900px}
+.tc{padding:26px;min-height:170px;transition:transform .15s,box-shadow .3s;transform-style:preserve-3d}.tc:hover{box-shadow:0 20px 50px color-mix(in srgb,var(--a) 25%,transparent)}.tc h3{color:var(--a);margin-bottom:8px;font-size:26px}.tc p{color:var(--mute);font-size:14px}
+@media(max-width:700px){.cards{grid-template-columns:1fr}}
+</style></head><body>
+<div class="bar"><a class="back" href="../portfolio.html#projects" aria-label="Back to portfolio">← Portfolio</a><span class="badge"><b>Frontend demo</b> · no backend</span></div>
+<div class="stage" id="st"><canvas id="cv" aria-hidden="true"></canvas><div class="ring" id="rg" aria-hidden="true"></div><div class="ttl"><p>3D experience</p><h1>Motion<em>Verse</em></h1></div></div>
+<div class="ctl" role="group" aria-label="Scene controls"><label>Speed <input id="sp" type="range" min="1" max="40" value="6" aria-label="Star speed"></label>
+<button class="btn" id="wp" aria-pressed="false">Warp: off</button>
+<span role="group" aria-label="Accent colour"><button class="sw" style="background:#f26a1b" data-c="#f26a1b" aria-pressed="true" aria-label="Orange"></button> <button class="sw" style="background:#35d0ff" data-c="#35d0ff" aria-pressed="false" aria-label="Cyan"></button> <button class="sw" style="background:#a56bff" data-c="#a56bff" aria-pressed="false" aria-label="Violet"></button></span></div>
+<div class="wrap"><div class="cards"><div class="tc box rv"><h3>Explore</h3><p>Move your mouse or finger over the scene — the stars and ring react in 3D.</p></div><div class="tc box rv"><h3>Control</h3><p>Change speed, engage warp and switch the accent colour.</p></div><div class="tc box rv"><h3>Tilt</h3><p>These cards tilt toward your pointer. Frontend demo built with vanilla JavaScript.</p></div></div></div>
+<script src="demo.js"></script><script>
+(function(){var cv=document.getElementById('cv'),x=cv.getContext('2d'),st=document.getElementById('st'),rg=document.getElementById('rg'),W,H,S=[],px=0,py=0,sp=6,warp=false,col='#f26a1b',red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function rs(){var d=Math.min(devicePixelRatio||1,2);W=cv.width=st.clientWidth*d;H=cv.height=st.clientHeight*d}
+function mk(){return{x:(Math.random()-.5)*2,y:(Math.random()-.5)*2,z:Math.random()}}
+for(var i=0;i<260;i++)S.push(mk());rs();addEventListener('resize',rs);
+function mv(e){var r=st.getBoundingClientRect(),t=e.touches?e.touches[0]:e;px=((t.clientX-r.left)/r.width-.5);py=((t.clientY-r.top)/r.height-.5);rg.style.transform='rotateX('+(-py*30)+'deg) rotateY('+(px*30)+'deg)'}
+st.addEventListener('pointermove',mv);st.addEventListener('touchmove',mv,{passive:true});
+var cur=sp;function f(){var tgt=(warp?sp*5:sp);cur+=(tgt-cur)*.06;x.fillStyle='rgba(5,3,2,'+(warp?.25:.5)+')';x.fillRect(0,0,W,H);
+for(var i=0;i<S.length;i++){var s=S[i];s.z-=cur*(red?.0004:.0012);if(s.z<=.02){S[i]=s=mk();s.z=1}
+var k=1/s.z,sx=W/2+(s.x+px*.4)*W*.25*k,sy=H/2+(s.y+py*.4)*H*.25*k,r=Math.max(.5,(1-s.z)*2.6*(W/900));
+if(sx<0||sx>W||sy<0||sy>H){S[i]=mk();continue}x.fillStyle=i%5?'#fff':col;x.globalAlpha=1-s.z*.7;
+if(warp){x.fillRect(sx,sy,r,r*(1+cur*.7))}else{x.beginPath();x.arc(sx,sy,r,0,6.3);x.fill()}}x.globalAlpha=1;requestAnimationFrame(f)}f();
+document.getElementById('sp').oninput=function(){sp=+this.value};
+var wb=document.getElementById('wp');wb.onclick=function(){warp=!warp;wb.setAttribute('aria-pressed',warp);wb.textContent='Warp: '+(warp?'on':'off')};
+[].forEach.call(document.querySelectorAll('.sw'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('.sw'),function(o){o.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');col=b.getAttribute('data-c');document.documentElement.style.setProperty('--a',col)}});
+[].forEach.call(document.querySelectorAll('.tc'),function(c){c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();c.style.transform='rotateY('+(((e.clientX-r.left)/r.width-.5)*14)+'deg) rotateX('+(-((e.clientY-r.top)/r.height-.5)*14)+'deg)'});c.addEventListener('pointerleave',function(){c.style.transform=''})});
+})();
+</script><script src="../assets/phonk-mode/phonk-mode.js" defer></script></body></html>

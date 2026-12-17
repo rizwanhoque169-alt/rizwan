@@ -1,0 +1,78 @@
+<!doctype html><html lang="en"><head><script>try{var _s=0;try{_s=!!(window.parent&&window.parent!==window&&window.parent.__RIZWAN_PHONK_SHELL__)}catch(e){if(window.name==="rizwan-phonk-viewport")_s=1}if(!_s&&location.protocol!=="file:"){document.documentElement.style.display="none";location.replace("../assets/phonk-mode/shell.html?to="+encodeURIComponent(location.href))}}catch(e){}</script><title>PixelCraft Digital — Agency website demo</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500&display=swap"><link rel="stylesheet" href="demo.css">
+<style>
+header.top{position:sticky;top:46px;z-index:50;background:rgba(10,6,4,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--ring)}
+.nv{display:flex;align-items:center;justify-content:space-between;padding:10px 0}.nv b{font-family:Oswald,sans-serif;font-size:22px}.nv b i{font-style:normal;color:var(--or)}
+.nv ul{list-style:none;display:flex;gap:4px}.nv a{display:block;padding:9px 14px;border-radius:99px;color:var(--mute);font-size:14px;transition:.25s}.nv a:hover,.nv a.on{background:#fff;color:#000}
+#mb{display:none}
+.hero{padding:clamp(48px,9vw,120px) 0;display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center}
+.hero h1{font-size:clamp(46px,9vw,104px);text-transform:uppercase}.hero h1 em{font-style:normal;color:var(--or)}.hero p{color:var(--mute);margin:16px 0 24px;max-width:44ch}
+.orb{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffb27a,var(--or) 40%,#3a1204 75%);box-shadow:0 0 90px rgba(242,106,27,.4);animation:fl 6s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-16px)}}
+section{padding:clamp(40px,7vw,80px) 0}h2{font-size:clamp(34px,6vw,60px);text-transform:uppercase;margin-bottom:22px}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.tb button{padding:10px 18px;border-radius:99px;border:1px solid var(--ring);background:none;cursor:pointer;min-height:44px;transition:.25s}.tb button[aria-selected=true]{background:var(--or);border-color:var(--or)}
+#sv{padding:24px;min-height:130px}#sv h3{font-size:26px;color:var(--or2);margin-bottom:8px}#sv p{color:var(--mute)}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.fl button{padding:8px 16px;border-radius:99px;border:1px solid var(--ring);background:none;cursor:pointer;min-height:40px}.fl button[aria-pressed=true]{background:#fff;color:#000}
+.pg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.pi{position:relative;aspect-ratio:4/3;border-radius:18px;border:0;padding:0;cursor:pointer;overflow:hidden;background:linear-gradient(135deg,#f26a1b,#3a1204);color:#fff;text-align:left;box-shadow:0 0 0 1px #000,0 0 0 2px var(--ring),0 0 0 6px #060302,0 0 0 7px var(--ring);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
+.pi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.pi::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 48%,rgba(5,3,2,.9));pointer-events:none}
+.pi .cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:14px 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.pi .cap b{display:block;font:500 clamp(18px,2.4vw,22px)/1.1 Oswald,"Arial Narrow",sans-serif}.pi .cap small{display:block;font:400 12px Inter,sans-serif;color:rgba(255,255,255,.8);margin-top:3px}
+.pi .pv{flex:none;font:600 11px Inter,sans-serif;padding:8px 13px;border-radius:99px;background:linear-gradient(180deg,#ff9a4d,#f26a1b);transition:transform .35s}
+.pi:hover,.pi:focus-visible{transform:translateY(-5px);box-shadow:0 0 0 1px #000,0 0 0 2px rgba(242,106,27,.65),0 0 0 6px #060302,0 0 0 7px var(--ring),0 22px 50px rgba(242,106,27,.22)}
+.pi:hover img,.pi:focus-visible img{transform:scale(1.07)}.pi:hover .pv{transform:translateX(3px)}.pi[hidden]{display:none}
+.cnt{color:var(--mute);font-size:13px;margin:-4px 0 14px}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.86);display:grid;place-items:center;padding:16px;overflow-y:auto}.lb[hidden]{display:none}
+.lb .box{width:100%;max-width:900px;display:grid;grid-template-columns:1.15fr 1fr;overflow:hidden;animation:pop .35s cubic-bezier(.2,.7,.2,1)}@keyframes pop{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.lb .img{background:#0b0705;min-height:280px}.lb .img img{width:100%;height:100%;object-fit:cover;display:block}
+.lb .tx{padding:26px;display:flex;flex-direction:column;gap:12px}.lb h3{font-size:32px}.lb .ct{color:var(--or2);font-size:12px;letter-spacing:.08em;text-transform:uppercase}.lb p{color:var(--mute)}
+.lb ul{list-style:none;display:grid;gap:8px;font-size:14px}.lb li{padding-left:18px;position:relative}.lb li::before{content:"✦";position:absolute;left:0;color:var(--or);font-size:11px;top:3px}
+.lb .nav{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:6px}.lb .note{font-size:12px}
+@media(max-width:700px){.lb{place-items:start center}.lb .box{grid-template-columns:1fr}.lb .img{aspect-ratio:4/3;min-height:0}.lb .tx{padding:20px}.lb h3{font-size:28px}}
+form{display:grid;gap:12px;max-width:560px}input,textarea{width:100%;padding:12px 14px;border-radius:12px;background:#0c0705;border:1px solid var(--ring)}.er{color:#ff8a6b;font-size:13px;min-height:1.2em}
+@media(max-width:760px){#mb{display:inline-flex}.nv ul{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;padding:10px;background:#0a0604;border-bottom:1px solid var(--ring)}.nv ul.open{display:flex}.hero{grid-template-columns:1fr}.orb{max-width:240px;order:-1;margin:0 auto}.pg{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.pg{grid-template-columns:1fr}}
+#portfolio{scroll-margin-top:120px}
+</style></head><body>
+<div class="bar"><a class="back" href="../portfolio.html#projects" aria-label="Back to portfolio">← Portfolio</a><span class="badge"><b>Frontend demo</b> · concept agency site</span></div>
+<header class="top"><div class="wrap nv" style="position:relative"><b>Pixel<i>Craft</i></b><button class="btn ghost" id="mb" aria-expanded="false" aria-controls="mn">Menu</button>
+<ul id="mn"><li><a href="#home" class="on">Home</a></li><li><a href="#services">Services</a></li><li><a href="#portfolio">Portfolio</a></li><li><a href="#contact">Contact</a></li></ul></div></header>
+<div class="wrap"><section id="home" class="hero"><div><h1>Pixelcraft <em>Digital</em></h1><p>Creative solutions for modern brands. A concept agency website built as a frontend demo.</p><a class="btn" href="#portfolio">Explore Work</a></div><div class="orb" aria-hidden="true"></div></section>
+<section id="services" class="rv"><h2>Services</h2><div class="tb" role="tablist" aria-label="Services"></div><div class="box" id="sv" role="tabpanel" aria-live="polite"></div></section>
+<section id="portfolio" class="rv"><h2>Portfolio</h2><div class="fl" role="group" aria-label="Filter portfolio"><button data-f="all" aria-pressed="true">All</button><button data-f="web" aria-pressed="false">Web Design</button><button data-f="brand" aria-pressed="false">Branding</button><button data-f="motion" aria-pressed="false">Motion</button></div><p class="cnt" id="cnt" aria-live="polite"></p><div class="pg" id="pg"></div></section>
+<section id="contact" class="rv"><h2>Contact</h2><form id="cf" novalidate><input id="n" placeholder="Name" aria-label="Name"><input id="e" type="email" placeholder="Email" aria-label="Email"><textarea id="m" rows="4" placeholder="Tell us about your project" aria-label="Message"></textarea><div class="er" id="er" role="alert"></div><button class="btn" type="submit" style="justify-self:start">Send (demo)</button></form></section></div>
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lt"><div class="box"><div class="img"><img id="li" alt="" width="800" height="600"></div><div class="tx"><span class="ct" id="lcat"></span><h3 id="lt"></h3><p id="lc"></p><ul id="lu"></ul><p class="note">Concept preview for this frontend demo — not a real client project.</p><div class="nav"><button class="btn ghost" id="lp" type="button" aria-label="Previous project">← Prev</button><button class="btn ghost" id="ln" type="button" aria-label="Next project">Next →</button><button class="btn" id="lx" type="button">Back to gallery</button></div></div></div></div>
+<footer style="text-align:center;padding:26px;color:var(--mute);font-size:12px;border-top:1px solid var(--ring)">Frontend demo concept · contact form sends nothing</footer>
+<script src="demo.js"></script><script>
+(function(){var $=function(i){return document.getElementById(i)};
+var SV=[['Web Design','Responsive, fast interfaces with clear structure and polished details.'],['UI / UX','Flows and layouts that stay clear on phones, tablets and desktops.'],['Branding','Logos, colour systems and typography that stay consistent across every screen.'],['Motion Graphics','Subtle animation that guides attention without slowing the page.']];
+var tb=document.querySelector('.tb');SV.forEach(function(s,i){var b=document.createElement('button');b.setAttribute('role','tab');b.textContent=s[0];b.onclick=function(){sel(i)};tb.appendChild(b)});
+function sel(i){[].forEach.call(tb.children,function(b,j){b.setAttribute('aria-selected',j===i)});$('sv').innerHTML='<h3></h3><p></p>';$('sv').firstChild.textContent=SV[i][0];$('sv').lastChild.textContent=SV[i][1]}sel(0);
+var P=[
+{t:'Orbit Studio',c:'Web Design',k:'web',f:'orbit-studio',d:'A concept landing page for a creative studio, built around an orbit-inspired hero.',u:['Hero with layered orbit rings','Clear navigation and call-to-action','Layout planned for phone, tablet and desktop']},
+{t:'Ember Brand Kit',c:'Branding',k:'brand',f:'ember-brand-kit',d:'A concept brand kit pairing a flame mark with a warm colour palette and type specimen.',u:['Logo mark with clear-space guides','Four-colour orange and cream palette','Serif type specimen for headings']},
+{t:'Loop Intro',c:'Motion',k:'motion',f:'loop-intro',d:'A concept looping intro animation, shown with its play control and keyframe timeline.',u:['Looping play-button animation','Keyframe timeline with easing curve','Designed to loop smoothly']},
+{t:'Nova Landing',c:'Web Design',k:'web',f:'nova-landing',d:'A concept product landing page shown on desktop and phone, with a starburst highlight.',u:['Bold headline and call-to-action','Feature cards below the hero','Matching phone layout']},
+{t:'Forge Identity',c:'Branding',k:'brand',f:'forge-identity',d:'A concept identity set with a monogram, business cards and a colour palette.',u:['Geometric F monogram','Front and back business card','Five-colour brand palette']},
+{t:'Pulse Reel',c:'Motion',k:'motion',f:'pulse-reel',d:'A concept motion reel combining a film strip with a pulsing audio waveform.',u:['Film strip with frame sequence','Waveform and pulse rings','Rhythm-led motion style']}];
+var pg=$('pg'),cnt=$('cnt'),cur=-1,opener=null,tiles=[],IMG='../assets/pixelcraft/';
+P.forEach(function(p,i){var b=document.createElement('button');b.type='button';b.className='pi';b.setAttribute('data-c',p.k);b.setAttribute('aria-label','Open preview: '+p.t+', '+p.c);
+var im=new Image();im.src=IMG+p.f+'.svg';im.alt='';im.width=800;im.height=600;im.decoding='async';im.onerror=function(){im.style.display='none'};b.appendChild(im);
+var cap=document.createElement('span');cap.className='cap';var l=document.createElement('span'),bb=document.createElement('b'),sm=document.createElement('small'),pv=document.createElement('span');
+bb.textContent=p.t;sm.textContent=p.c+' · concept';pv.className='pv';pv.textContent='Preview';l.appendChild(bb);l.appendChild(sm);cap.appendChild(l);cap.appendChild(pv);b.appendChild(cap);
+b.onclick=function(){openP(i,b)};pg.appendChild(b);tiles.push(b)});
+function count(){var n=tiles.filter(function(x){return !x.hidden}).length;cnt.textContent='Showing '+n+' project'+(n===1?'':'s')}count();
+[].forEach.call(document.querySelectorAll('.fl button'),function(b){b.onclick=function(){var f=b.getAttribute('data-f');[].forEach.call(document.querySelectorAll('.fl button'),function(o){o.setAttribute('aria-pressed',o===b)});tiles.forEach(function(c){c.hidden=!(f==='all'||c.getAttribute('data-c')===f)});count()}});
+function vis(){var r=[];tiles.forEach(function(x,i){if(!x.hidden)r.push(i)});return r}
+function openP(i,op){cur=i;if(op)opener=op;var p=P[i],im=$('li');im.style.display='';im.src=IMG+p.f+'.svg';im.alt=p.t+' concept thumbnail';im.onerror=function(){im.style.display='none'};
+$('lcat').textContent=p.c+' · concept';$('lt').textContent=p.t;$('lc').textContent=p.d;var u=$('lu');u.innerHTML='';p.u.forEach(function(x){var li=document.createElement('li');li.textContent=x;u.appendChild(li)});
+$('lb').hidden=false;document.body.style.overflow='hidden';$('lx').focus()}
+function closeP(){$('lb').hidden=true;document.body.style.overflow='';if(opener)opener.focus()}
+function step(d){var v=vis(),k=v.indexOf(cur);if(k<0)return;openP(v[(k+d+v.length)%v.length],null)}
+$('lx').onclick=closeP;$('lp').onclick=function(){step(-1)};$('ln').onclick=function(){step(1)};$('lb').onclick=function(e){if(e.target===$('lb'))closeP()};
+addEventListener('pageshow',function(){if($('lb').hidden)document.body.style.overflow=''});
+document.addEventListener('keydown',function(e){if($('lb').hidden)return;if(e.key==='Escape')closeP();if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)});
+var mb=$('mb'),mn=$('mn');mb.onclick=function(){var o=mn.classList.toggle('open');mb.setAttribute('aria-expanded',o)};[].forEach.call(mn.querySelectorAll('a'),function(a){a.onclick=function(){mn.classList.remove('open');mb.setAttribute('aria-expanded','false')}});
+var ids=['home','services','portfolio','contact'];addEventListener('scroll',function(){var c=0;ids.forEach(function(d,i){if($(d).getBoundingClientRect().top<innerHeight*.4)c=i});[].forEach.call(mn.querySelectorAll('a'),function(a,i){a.className=i===c?'on':''})},{passive:true});
+$('cf').onsubmit=function(e){e.preventDefault();var er=$('er');if(!$('n').value.trim()){er.textContent='Please enter your name.';return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('e').value)){er.textContent='Please enter a valid email.';return}if(!$('m').value.trim()){er.textContent='Please add a message.';return}er.style.color='#6fe0a5';er.textContent='Demo only — nothing was sent.';e.target.reset()};
+})();
+</script><script src="../assets/phonk-mode/phonk-mode.js" defer></script></body></html>

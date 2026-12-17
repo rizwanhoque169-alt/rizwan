@@ -1,0 +1,15 @@
+{
+  "name": "rizwan-gpt-backend",
+  "version": "2.0.0",
+  "description": "Secure Express backend for RIZWAN GPT: connects to Google Gemini API (model: gemini-2.5-flash). Keeps the API key securely on the server.",
+  "main": "src/server.js",
+  "private": true,
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

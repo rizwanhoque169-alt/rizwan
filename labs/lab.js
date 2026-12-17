@@ -1,0 +1,61 @@
+(function(){
+var HOOK='<script>(function(){function s(t,a){try{parent.postMessage({lab:1,t:t,m:a.map(function(x){try{return typeof x==="object"?JSON.stringify(x):String(x)}catch(e){return String(x)}}).join(" ")},"*")}catch(e){}}["log","info","warn","error"].forEach(function(k){var o=console[k];console[k]=function(){s(k,[].slice.call(arguments));try{o.apply(console,arguments)}catch(e){}}});window.addEventListener("error",function(e){var m=e.message||"Error",q=/appendChild.*?Node.{0,2}: (.*)/.exec(m);if(q){s("error",["SyntaxError: "+q[1]+" - check your code for a typo (missing bracket, quote or semicolon)."]);return}s("error",[m+(e.lineno?" (line "+e.lineno+")":"")])});window.addEventListener("unhandledrejection",function(e){s("error",["Unhandled promise rejection: "+(e.reason&&e.reason.message||e.reason)])})})();<\/script>';
+var HEAD='<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">';
+var JSAMPLE='<h2 id="title">JavaScript sample page</h2><p>Use JavaScript to change this page.</p><button id="btn">Click me</button><p id="out">Waiting for a click…</p><ul id="list"><li>Item one</li><li>Item two</li></ul>';
+var LABS={
+html:{title:'HTML Code Lab',lang:'HTML',steps:['Edit the HTML on the left','Press Run','See the page on the right'],auto:true,
+code:'<!-- Edit this HTML, then press Run -->\n<h1>Hello, world!</h1>\n<p>This is my first web page.</p>\n<ul>\n  <li>HTML builds the structure</li>\n  <li>CSS adds the style</li>\n  <li>JavaScript adds behaviour</li>\n</ul>\n<button>Click me</button>\n',
+sym:['<','>','/','=','"',"'",'!','-','#','&']},
+css:{title:'CSS Code Lab',lang:'CSS',steps:['Change the CSS on the left','Press Run','Watch the card restyle'],auto:true,
+sample:'<div class="card">\n  <h2>Hello CSS</h2>\n  <p>Change the styles to restyle me.</p>\n  <button class="btn">A button</button>\n  <ul><li>One</li><li>Two</li></ul>\n</div>',
+code:'/* Edit the CSS, then press Run */\nbody {\n  font-family: system-ui, sans-serif;\n  background: #111;\n  color: #fff;\n  padding: 24px;\n}\n.card {\n  max-width: 320px;\n  padding: 20px;\n  border-radius: 16px;\n  background: #1c1c1c;\n  border: 1px solid #f26a1b;\n}\n.card h2 {\n  color: #f26a1b;\n  margin-bottom: 8px;\n}\n.btn {\n  background: #f26a1b;\n  color: #fff;\n  border: 0;\n  padding: 10px 18px;\n  border-radius: 99px;\n}\n',
+sym:['{','}',':',';','(',')','#','.','%','"']},
+js:{title:'JavaScript Code Lab',lang:'JavaScript',steps:['Edit the code on the left','Press Run','Click the sample page and read the output'],clear:true,
+code:'// Sample page elements: #title, #btn, #out, #list\nconst btn = document.getElementById("btn");\nconst out = document.getElementById("out");\nlet count = 0;\n\nconsole.log("Script started");\n\nbtn.addEventListener("click", () => {\n  count++;\n  out.textContent = "Clicked " + count + " time(s)";\n  console.log("Button clicked", count);\n});\n',
+sym:['{','}','(',')','[',']',';','"',"'",'=','>','.']},
+gsap:{title:'GSAP Animation Lab',lang:'GSAP · JavaScript',steps:['Edit the animation on the left','Press Play','Change numbers and Play again'],clear:true,play:true,
+code:'// Elements you can animate: .title  .box  .circle\ngsap.from(".title", { y: -40, opacity: 0, duration: 0.8 });\n\ngsap.to(".box", {\n  x: 120,\n  rotation: 360,\n  duration: 1.5,\n  repeat: -1,\n  yoyo: true,\n  ease: "power2.inOut"\n});\n\ngsap.to(".circle", {\n  scale: 1.4,\n  duration: 0.8,\n  repeat: -1,\n  yoyo: true\n});\n',
+sym:['{','}','(',')','[',']',':',',','"','.']}};
+var K=document.body.getAttribute('data-lab'),L=LABS[K];if(!L)return;
+var $=function(i){return document.getElementById(i)},J=function(s){return JSON.stringify(s).replace(/</g,'\\u003c').replace(/\u2028/g,'\\u2028').replace(/\u2029/g,'\\u2029')},KEY='lab:'+K;
+var steps=L.steps.map(function(s){return'<li>'+s+'</li>'}).join('');
+var tools='<button class="btn" id="run" type="button">'+(L.play?'▶ Play':'▶ Run')+'</button><button class="btn ghost" id="reset" type="button">↺ Reset</button><button class="btn ghost" id="copy" type="button">Copy Code</button><button class="btn ghost" id="save" type="button">Save Code</button><button class="btn ghost" id="load" type="button">Load Saved</button>'+(L.clear?'<button class="btn ghost" id="clear" type="button">Clear Output</button>':'');
+var sym='<button type="button" data-i="  " aria-label="Insert indent">⇥</button>'+L.sym.map(function(c){return'<button type="button" data-i="'+c.replace(/"/g,'&quot;')+'" aria-label="Insert '+c.replace(/"/g,'quote')+'">'+c.replace(/</g,'&lt;')+'</button>'}).join('');
+var sampleBlock=L.sample?'<details><summary>Sample HTML used in the preview</summary><pre>'+L.sample.replace(/</g,'&lt;')+'</pre></details>':'';
+$('app').innerHTML='<div class="bar"><a class="back" href="../portfolio.html#skills" aria-label="Back to Portfolio">← Back to Portfolio</a><span class="badge"><b>Code Lab</b> · runs in your browser</span></div><main class="wrap"><header><span class="lang">'+L.lang+'</span><h1>'+L.title+'</h1><ol class="steps">'+steps+'</ol></header><div class="tools" role="toolbar" aria-label="Editor actions">'+tools+'</div><div class="grid"><section class="pane" aria-label="Code editor"><div class="ph"><span>Editor · '+L.lang+'</span>'+(L.auto?'<label><input type="checkbox" id="auto"> Auto-run</label>':'')+'</div><div class="ed"><pre class="gut" id="gut" aria-hidden="true">1</pre><textarea id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="'+L.lang+' code editor"></textarea></div><div class="sym" id="sym" aria-label="Quick symbols">'+sym+'</div>'+sampleBlock+'</section><section class="pane" aria-label="Live preview"><div class="ph"><span>Live preview</span><span>sandboxed</span></div><iframe id="pv" title="Live preview" sandbox="allow-scripts"></iframe></section></div><section class="pane out" aria-label="Output"><div class="ph"><span>Output &amp; errors</span></div><div id="log" role="log" aria-live="polite"></div></section><p class="note"><b>Save Code</b> stores your code in this browser on this device only (localStorage). It is not synced online and is lost if you clear site data.</p></main>';
+var ta=$('code'),gut=$('gut'),pv=$('pv'),logEl=$('log'),n=0,pending=false,timer=0;
+function lines(){var c=ta.value.split('\n').length,s='';for(var i=1;i<=c;i++)s+=i+'\n';gut.textContent=s}
+function log(t,m){var d=document.createElement('div'),tm=document.createElement('span'),x=document.createElement('span');tm.className='t';tm.textContent=new Date().toLocaleTimeString();x.className=t;x.textContent=m;d.appendChild(tm);d.appendChild(x);logEl.appendChild(d);while(logEl.children.length>300)logEl.removeChild(logEl.firstChild);logEl.scrollTop=logEl.scrollHeight}
+function ins(txt){ta.focus({preventScroll:true});var ok=false;try{ok=document.execCommand('insertText',false,txt)}catch(e){}if(!ok){var s=ta.selectionStart;ta.setRangeText(txt,s,ta.selectionEnd,'end')}lines();sched()}
+function set(v){ta.value=v;lines();ta.scrollTop=0;ta.scrollLeft=0}
+function build(code){
+  if(K==='html'){return /<html|<!doctype/i.test(code)?code+HOOK:HEAD+'<style>body{font-family:system-ui,sans-serif;padding:16px;line-height:1.5}</style></head><body>'+code+HOOK+'</body></html>'}
+  if(K==='css'){return HEAD+'<style>'+code.replace(/<\/style/gi,'<\\/style')+'</style></head><body>'+L.sample+HOOK+'</body></html>'}
+  if(K==='js'){return HEAD+'<style>body{font-family:system-ui,sans-serif;padding:16px;line-height:1.5}button{padding:10px 18px;border-radius:99px;border:0;background:#f26a1b;color:#fff;font-size:15px}</style></head><body>'+JSAMPLE+HOOK+'<script>var s=document.createElement("script");s.text='+J(code)+';document.body.appendChild(s);<\/script></body></html>'}
+  var u1='https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js',u2='https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js';
+  return HEAD+'<style>body{margin:0;background:#0b0705;color:#fff;font-family:system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;overflow:hidden}.stage{text-align:center;padding:16px;width:100%}.title{font-size:34px;margin-bottom:28px;color:#ffe9d6}.row{display:flex;gap:40px;justify-content:center;align-items:center;min-height:90px}.box{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,#ff9a4d,#f26a1b)}.circle{width:56px;height:56px;border-radius:50%;background:#fff}#gm{margin-top:24px;padding:12px 16px;border:1px solid #ff8a6b;border-radius:12px;color:#ff8a6b;font-size:14px}</style></head><body><div class="stage"><h2 class="title">GSAP Lab</h2><div class="row"><div class="box"></div><div class="circle"></div></div><div id="gm" hidden>GSAP could not be loaded. Check your internet connection, then press Play again.</div></div>'+HOOK+'<script>var CODE='+J(code)+';function go(){if(typeof gsap==="undefined"){document.getElementById("gm").hidden=false;parent.postMessage({lab:1,t:"gsap-missing",m:"GSAP library could not be loaded (internet needed)."},"*");return}console.info("GSAP "+gsap.version+" loaded — animation started");var s=document.createElement("script");s.text=CODE;document.body.appendChild(s)}function ld(u,f){var s=document.createElement("script");s.src=u;s.onload=go;s.onerror=f;document.head.appendChild(s)}ld("'+u1+'",function(){ld("'+u2+'",go)});<\/script></body></html>';
+}
+function run(){n++;pending=true;log('sep','— '+(L.play?'Play':'Run')+' #'+n+' —');pv.srcdoc=build(ta.value)+'<!--'+n+'-->'}
+function sched(){if(!L.auto||!$('auto')||!$('auto').checked)return;clearTimeout(timer);timer=setTimeout(run,700)}
+pv.addEventListener('load',function(){if(pending){pending=false;log('ok','Preview updated.')}});
+window.addEventListener('message',function(e){var d=e.data;if(!d||!d.lab||e.source!==pv.contentWindow)return;if(d.t==='gsap-missing')log('error',d.m);else log(d.t==='log'?'':d.t,d.m)});
+ta.addEventListener('input',function(){lines();sched()});
+ta.addEventListener('scroll',function(){gut.scrollTop=ta.scrollTop});
+ta.addEventListener('keydown',function(e){
+  if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run();return}
+  if(e.key==='Tab'){e.preventDefault();var v=ta.value,a=ta.selectionStart,b=ta.selectionEnd;
+    if(a!==b&&v.slice(a,b).indexOf('\n')>=0||e.shiftKey){var s=v.lastIndexOf('\n',a-1)+1,blk=v.slice(s,b),r=e.shiftKey?blk.replace(/^ {1,2}/gm,''):blk.replace(/^/gm,'  ');ta.setSelectionRange(s,b);ins(r);ta.setSelectionRange(s,s+r.length)}else ins('  ');return}
+  if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey){var v2=ta.value,p=ta.selectionStart,ls=v2.lastIndexOf('\n',p-1)+1,ind=/^[ \t]*/.exec(v2.slice(ls,p))[0],pr=v2.charAt(p-1);if(/[{(\[]/.test(pr))ind+='  ';e.preventDefault();ins('\n'+ind)}});
+$('sym').addEventListener('mousedown',function(e){if(e.target.closest('button'))e.preventDefault()});
+$('sym').addEventListener('click',function(e){var b=e.target.closest('button');if(b)ins(b.getAttribute('data-i'))});
+$('run').onclick=run;
+$('reset').onclick=function(){set(L.code);run();log('info','Code reset to the starter example.')};
+$('copy').onclick=function(){var v=ta.value;function fb(){ta.focus();ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.setSelectionRange(v.length,v.length);log(ok?'ok':'error',ok?'Code copied to clipboard.':'Copy failed — select the code and copy it manually.')}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(function(){log('ok','Code copied to clipboard.')},fb);else fb()};
+$('save').onclick=function(){try{localStorage.setItem(KEY,ta.value);log('ok','Saved in this browser on this device. It is not synced online.')}catch(e){log('error','Could not save: browser storage is unavailable or blocked.')}};
+$('load').onclick=function(){var v=null;try{v=localStorage.getItem(KEY)}catch(e){log('error','Could not load: browser storage is unavailable or blocked.');return}if(v===null){log('warn','No saved code found yet. Press Save Code first.');return}set(v);run();log('ok','Saved code loaded.')};
+if($('clear'))$('clear').onclick=function(){logEl.innerHTML=''};
+set(L.code);var sv=null;try{sv=localStorage.getItem(KEY)}catch(e){}
+log('info',(L.play?'Press Play':'Press Run')+' to start (or Ctrl+Enter).'+(sv!==null?' Saved code found — press Load Saved to use it.':''));
+run();
+})();

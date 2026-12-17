@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head><script>try{var _s=0;try{_s=!!(window.parent&&window.parent!==window&&window.parent.__RIZWAN_PHONK_SHELL__)}catch(e){if(window.name==="rizwan-phonk-viewport")_s=1}if(!_s&&location.protocol!=="file:"){document.documentElement.style.display="none";location.replace("../assets/phonk-mode/shell.html?to="+encodeURIComponent(location.href))}}catch(e){}</script><title>Rizwan Creative Studio — Portfolio demo</title><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Oswald:wght@400;500&display=swap"><link rel="stylesheet" href="demo.css">
+<style>
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding:clamp(36px,7vw,90px) 0}
+.hero h1{font-size:clamp(52px,10vw,120px);text-transform:uppercase}.hero h1 em{font-style:normal;color:var(--or)}
+.hero p{color:var(--mute);margin:16px 0 24px;max-width:46ch}
+.ph{background:linear-gradient(135deg,#f26a1b,#3a1204);aspect-ratio:4/3;border-radius:22px;overflow:hidden;position:relative;transition:transform .6s,box-shadow .6s}.ph:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(242,106,27,.25)}.ph img{width:100%;height:100%;object-fit:cover;display:block}
+nav.m{display:flex;gap:6px;flex-wrap:wrap}nav.m a{padding:7px 14px;border-radius:99px;font-size:13px;color:var(--mute);transition:.3s;min-height:36px}nav.m a:hover,nav.m a.on{background:#fff;color:#000}
+section{padding:clamp(40px,7vw,80px) 0}h2{font-size:clamp(36px,6vw,64px);text-transform:uppercase;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}.chip{padding:10px 18px;border-radius:99px;border:1px solid rgba(242,106,27,.4);cursor:pointer;background:none;transition:.3s}.chip:hover,.chip[aria-pressed=true]{background:var(--or);border-color:var(--or)}
+#sk-note{margin-top:16px;color:var(--mute);min-height:1.6em}
+.g{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.g a{padding:22px;transition:transform .4s}.g a:hover{transform:translateY(-4px)}.g small{color:var(--or2)}
+form{display:grid;gap:12px;max-width:560px}input,textarea{width:100%;padding:12px 14px;border-radius:12px;background:#0c0705;border:1px solid var(--ring)}
+@media(max-width:760px){.hero,.g{grid-template-columns:1fr}.hero .ph{order:-1}}
+</style></head><body>
+<div class="bar"><a class="back" href="../portfolio.html#projects" aria-label="Back to portfolio">← Portfolio</a><span class="badge"><b>Frontend demo</b> · no backend</span></div>
+<div class="wrap">
+<header class="hero"><div><p style="color:var(--or2);font-size:13px;margin:0">Hi, I’m</p><h1>Rizwanul <em>Hoque</em></h1><p>Aspiring Web Developer. I build modern and responsive web experiences with clean code and creativity.</p>
+<div style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="#projects">View My Work</a><a class="btn ghost" href="#contact">Contact Me</a></div></div>
+<div class="ph box"><img id="pt" src="../assets/projects/rizwan.jpg" alt="Portrait of Rizwanul Hoque" width="1448" height="1086" style="object-position:center 18%"></div></header>
+<section id="skills" class="rv"><h2>Skills</h2><div class="chips" role="group" aria-label="Skills">
+<button class="chip" aria-pressed="false" data-n="Semantic page structure">HTML</button><button class="chip" aria-pressed="false" data-n="Layout, styling and responsive design">CSS</button><button class="chip" aria-pressed="false" data-n="Interactivity and dynamic behaviour">JavaScript</button><button class="chip" aria-pressed="false" data-n="Version control and collaboration">Git &amp; GitHub</button><button class="chip" aria-pressed="false" data-n="Scroll-triggered motion and timelines">GSAP &amp; scroll animation</button></div><p id="sk-note" aria-live="polite">Tap a skill.</p></section>
+<section id="projects" class="rv"><h2>Projects</h2><div class="g">
+<a class="box" href="motionverse.html"><small>01</small><h3>MotionVerse 3D</h3><p style="color:var(--mute)">Animation &amp; Interactive Web</p></a>
+<a class="box" href="smartdesk.html"><small>02</small><h3>SmartDesk Web App</h3><p style="color:var(--mute)">Interactive Web Application</p></a>
+<a class="box" href="pixelcraft.html"><small>03</small><h3>PixelCraft Digital</h3><p style="color:var(--mute)">Creative Web Experience</p></a></div></section>
+<section id="contact" class="rv"><h2>Contact</h2><p style="color:var(--mute);margin-bottom:16px"><a href="mailto:rizwanulhoque51@gmail.com" style="color:var(--or2)">rizwanulhoque51@gmail.com</a> · <a href="tel:9800061981" style="color:var(--or2)">9800061981</a></p>
+<form id="cf"><input id="nm" placeholder="Your name" aria-label="Your name" required><textarea id="ms" rows="4" placeholder="Message" aria-label="Message" required></textarea><button class="btn" type="submit" style="justify-self:start">Open in email app</button></form></section>
+</div><footer style="text-align:center;padding:26px;color:var(--mute);font-size:12px;border-top:1px solid var(--ring)">Frontend demo concept · the form only opens your email app</footer>
+<script src="demo.js"></script><script>
+(function(){var i=document.getElementById('pt');function f(){var fb=i.getAttribute('data-fb');if(fb){i.removeAttribute('data-fb');i.src=fb}else{i.style.display='none'}}i.addEventListener('error',f);if(i.complete&&!i.naturalWidth)f()})();
+[].forEach.call(document.querySelectorAll('.chip'),function(b){b.onclick=function(){[].forEach.call(document.querySelectorAll('.chip'),function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');document.getElementById('sk-note').textContent=b.textContent+' — '+b.getAttribute('data-n')}});
+document.getElementById('cf').onsubmit=function(e){e.preventDefault();location.href='mailto:rizwanulhoque51@gmail.com?subject='+encodeURIComponent('Portfolio message from '+document.getElementById('nm').value)+'&body='+encodeURIComponent(document.getElementById('ms').value)};
+</script><script src="../assets/phonk-mode/phonk-mode.js" defer></script></body></html>
