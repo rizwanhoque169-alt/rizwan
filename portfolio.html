@@ -1,8 +1,8 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <script>try{var _s=0;try{_s=!!(window.parent&&window.parent!==window&&window.parent.__RIZWAN_PHONK_SHELL__)}catch(e){if(window.name==="rizwan-phonk-viewport")_s=1}if(!_s&&location.protocol!=="file:"){document.documentElement.style.display="none";location.replace("assets/phonk-mode/shell.html?to="+encodeURIComponent(location.href))}}catch(e){}</script>
-<script>try{if(localStorage.getItem('rizwan_portfolio_theme')==='light')document.documentElement.setAttribute('data-theme','light')}catch(e){}</script>
+<script>try{if(localStorage.getItem('rizwan_portfolio_theme')==='dark')document.documentElement.removeAttribute('data-theme')}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>RIZWANUL HOQUE</title>
@@ -195,7 +195,7 @@ html[data-theme="light"] #toast{background:#ffffff;color:#14110f;box-shadow:0 0 
   <a href="#top" class="brand bn" data-go="top">RIZWANUL HOQUE</a>
   <div class="pill"><a href="about.html">About</a><a href="#skills" data-go="skills">Skills</a><a href="#projects" data-go="projects">Projects</a><a href="Rizwan-Zone.html">Contact</a></div>
   <div class="nav-r">
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to Light Mode" aria-pressed="false" title="Toggle Dark / Light Mode">
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to Dark Mode" aria-pressed="true" title="Toggle Dark / Light Mode">
       <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
       <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
     </button>
@@ -303,16 +303,36 @@ html[data-theme="light"] #toast{background:#ffffff;color:#14110f;box-shadow:0 0 
   var N=192,SC=4.6,doc=document,root=doc.documentElement;
   root.className+=' js';
   var stageEl=doc.getElementById('stage'),tkEl=doc.querySelector('.ticker'),mq=window.matchMedia('(max-aspect-ratio: 1/1)'),cv=doc.getElementById('c'),ctx=cv.getContext('2d',{alpha:false}),hero=doc.getElementById('hero'),frame=doc.getElementById('frame'),nameEl=doc.getElementById('name');
-  var imgs=[],ok=[],pend=[],inflight=0,bg=0,cw=0,ch=0,vh=0,lastFW=-1,target=0,cur=0,lastKey='',lastIdx=-1,dir=1,loading=true,lastAct=0,lastY=-1,dirty=true,needX=true,portrait,flashIv=0,rsT=0,tT=0,touching=false,rsPending=false,snap=false,settled=0,interacted=false,drawn=-1;
+  var imgs=[],ok=[],pend=[],inflight=0,bg=0,cw=0,ch=0,vh=0,lastFW=-1,target=0,cur=0,lastKey='',lastIdx=0,dir=1,loading=true,lastAct=0,lastY=-1,dirty=true,needX=true,portrait,flashIv=0,rsT=0,tT=0,touching=false,rsPending=false,snap=false,settled=0,interacted=false,drawn=-1,prevT=0;
   var reduce=false;try{reduce=matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
   function clamp(v,a,b){return v<a?a:v>b?b:v}
+  function markReady(i,im){
+    if(imgs[i]!==im)return;
+    delete pend[i];ok[i]=1;if(inflight>0)inflight--;
+    if(i===lastIdx||(drawn!==lastIdx&&Math.abs(i-lastIdx)<Math.abs(drawn-lastIdx)))lastKey='';
+    pump();
+  }
   function request(i,low){
     if(!loading||imgs[i])return;var s=window.__SRC(i);if(!s)return;
     var im=new Image();imgs[i]=im;inflight++;pend[i]=Date.now();
-    im.onload=function(){if(imgs[i]!==im)return;delete pend[i];ok[i]=1;inflight--;if(i===lastIdx||(drawn!==lastIdx&&Math.abs(i-lastIdx)<Math.abs(drawn-lastIdx)))lastKey=''}; /* only redraw when this frame is the one needed (or a better stand-in) */
-    im.onerror=function(){if(imgs[i]!==im)return;delete pend[i];inflight--;imgs[i]=null};
+    im.onload=function(){
+      if(imgs[i]!==im)return;
+      if(typeof im.decode==='function'){im.decode().then(function(){markReady(i,im)},function(){markReady(i,im)})}
+      else{markReady(i,im)}
+    };
+    im.onerror=function(){if(imgs[i]!==im)return;delete pend[i];if(inflight>0)inflight--;imgs[i]=null;pump()};
     try{im.decoding='async';if(low)im.fetchPriority='low'}catch(e){}
     im.src=s;
+  }
+  function pump(){
+    if(!loading||doc.hidden)return;
+    var i=clamp(lastIdx,0,N-1);
+    for(var d=0;d<=40&&inflight<6;d++){
+      var fa=i+d*dir,fb=i-d*dir;
+      if(fa>=0&&fa<N)request(fa,false);
+      if(d<=12&&fb>=0&&fb<N)request(fb,false);
+    }
+    while(inflight<4&&bg<N){request(bg++,true)}
   }
   /* cancel in-flight frame downloads (stuck ones, or all of them) so navigation and taps get the bandwidth */
   function dropPending(all){for(var i=0;i<N;i++){if(pend[i]&&(all||Date.now()-pend[i]>20000)){var im=imgs[i];if(im){im.onload=im.onerror=null;im.removeAttribute('src')}imgs[i]=null;delete pend[i]}}inflight=0;for(var k=0;k<N;k++)if(pend[k])inflight++}
@@ -327,7 +347,8 @@ html[data-theme="light"] #toast{background:#ffffff;color:#14110f;box-shadow:0 0 
     var nv=window.innerHeight||root.clientHeight||600;
     if(nv!==vh){vh=nv;root.style.setProperty('--vh',vh+'px')}
     var d=Math.min(window.devicePixelRatio||1,2);
-    var ncw=Math.max(1,Math.round((frame.clientWidth||window.innerWidth)*d)),nch=Math.max(1,Math.round((frame.clientHeight||vh)*d));
+    var ncw=Math.min(1280,Math.max(1,Math.round((frame.clientWidth||window.innerWidth)*d)));
+    var nch=Math.max(1,Math.round(ncw*9/16));
     if(ncw!==cw||nch!==ch){cw=ncw;ch=nch;cv.width=cw;cv.height=ch;try{ctx.imageSmoothingQuality='high'}catch(e){}lastKey=''}
     if(frame.clientWidth!==lastFW){lastFW=frame.clientWidth;fit()}
   }
@@ -339,10 +360,9 @@ html[data-theme="light"] #toast{background:#ffffff;color:#14110f;box-shadow:0 0 
   function usable(i){return imgs[i]&&ok[i]&&imgs[i].naturalWidth>0}
   function pick(i){if(usable(i))return i;for(var d=1;d<N;d++){if(i-d>=0&&usable(i-d))return i-d;if(i+d<N&&usable(i+d))return i+d}return -1}
   function draw(){
-    var i=Math.round(cur*(N-1));if(i!==lastIdx){dir=i>=lastIdx?1:-1;lastIdx=i}
-    for(var d=0;d<=30&&inflight<4;d++){var fa=i+d*dir,fb=i-d*dir;if(fa>=0&&fa<N)request(fa);if(d<=8&&fb>=0&&fb<N)request(fb)}
+    var i=Math.round(cur*(N-1));if(i!==lastIdx){dir=i>=lastIdx?1:-1;lastIdx=i;pump()}
     var p=pick(i);if(p<0)return;var key=p+'|'+cw+'x'+ch;if(key===lastKey)return;lastKey=key;drawn=p;
-    var im=imgs[p];ctx.fillStyle='#000';ctx.fillRect(0,0,cw,ch);
+    var im=imgs[p];
     ctx.drawImage(im,0,0,im.naturalWidth,im.naturalHeight,0,0,cw,ch); /* frame box is exact 16:9: no crop, no distortion */
   }
   /* parallax + active nav */
@@ -356,17 +376,19 @@ html[data-theme="light"] #toast{background:#ffffff;color:#14110f;box-shadow:0 0 
     var act=-1;for(s=0;s<tops.length;s++)if(tops[s]<vh*.45)act=s;
     for(var l=0;l<links.length;l++){var cn=l===act?'on':'';if(links[l].className!==cn)links[l].className=cn}
   }
-  function tick(){ /* does real work only when the scroll position, size or animation state changed */
+  function tick(now){ /* does real work only when the scroll position, size or animation state changed */
+    if(!prevT)prevT=now||performance.now();
+    var tNow=now||performance.now(),dt=Math.min(Math.max((tNow-prevT)/1000,0.001),0.05);prevT=tNow;
     var y=sy();
     if(y!==lastY||dirty){if(y!==lastY)lastAct=Date.now();lastY=y;dirty=false;var r=hero.getBoundingClientRect(),m=hero.offsetHeight-stageEl.offsetHeight;target=m>0?clamp(-r.top/m,0,1):0;needX=true;if(snap){cur=target;snap=false}}
-    if(cur!==target){cur+=(target-cur)*(reduce?1:.09);if(Math.abs(target-cur)<.00005)cur=target}
+    if(cur!==target){cur+=(target-cur)*(reduce?1:1-Math.exp(-18*dt));if(Math.abs(target-cur)<.00025)cur=target}
     draw();
     if(needX){extras();sweep();needX=false}
     requestAnimationFrame(tick);
   }
-  /* background loader */
-  setInterval(function(){dropPending(false);if(!loading||doc.hidden)return;if(Date.now()-lastAct<500)return;while(inflight<2&&bg<N){request(bg++,true)}},120); /* low priority, never while the user is scrolling or tapping */
-  window.__loadAll=function(){bg=0};
+  /* safety-net loader pump for stalled connections */
+  setInterval(function(){dropPending(false);pump()},400);
+  window.__loadAll=function(){bg=0;pump()};
   /* ticker */
   var items=['HTML • CSS • JavaScript','GSAP &amp; Web Animation','Responsive Web Design','Git &amp; GitHub'],h='';
   for(var t=0;t<2;t++)for(var q=0;q<items.length;q++)h+='<span>'+items[q]+'</span><em>✦</em>';
@@ -417,14 +439,14 @@ html[data-theme="light"] #toast{background:#ffffff;color:#14110f;box-shadow:0 0 
     if(y===null&&location.hash.length>1){var h=doc.getElementById(decodeURIComponent(location.hash.slice(1)));if(h)y=h.getBoundingClientRect().top+sy()-(h.id==='top'?0:60)}
     if(y!==null&&Math.abs(y-sy())>2){window.scrollTo(0,y);dirty=true;snap=true}
   }
-  size();request(0);cur=target;
+  size();request(0);pump();cur=target;
   function applyResize(){rsPending=false;size();dirty=true}
   window.addEventListener('resize',function(){clearTimeout(rsT);rsT=setTimeout(function(){if(touching)rsPending=true;else applyResize()},120)});
   window.addEventListener('orientationchange',function(){setTimeout(function(){size();dirty=true},250)});
   /* coming back to the page (back button / bfcache / tab switch): rebuild loader state so nothing stays stuck */
   function reconcile(){loading=true;for(var i=0;i<N;i++){var im=imgs[i];if(im&&!ok[i]){if(im.complete&&im.naturalWidth>0){ok[i]=1;delete pend[i]}else{im.onload=im.onerror=null;imgs[i]=null;delete pend[i]}}}
     inflight=0;for(var k=0;k<N;k++)if(pend[k])inflight++;bg=0;clearInterval(flashIv);
-    [].forEach.call(doc.querySelectorAll('.flash'),function(m){m.classList.remove('flash')});doc.getElementById('toast').classList.remove('show');lastKey='';dirty=true;size()}
+    [].forEach.call(doc.querySelectorAll('.flash'),function(m){m.classList.remove('flash')});doc.getElementById('toast').classList.remove('show');lastKey='';dirty=true;size();pump()}
   window.addEventListener('pageshow',function(e){if(e.persisted)reconcile()});
   window.addEventListener('pagehide',stopLoading);
   doc.addEventListener('visibilitychange',function(){if(doc.hidden)stopLoading();else reconcile()});
